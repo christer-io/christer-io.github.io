@@ -1,0 +1,5 @@
+title: "Christer's Docs"
+description: "Practical notes and guides"
+markdown: kramdown
+exclude:
+  - README.md

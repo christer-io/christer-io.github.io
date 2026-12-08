@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    {% if page.not_found %}
+    <meta name="robots" content="noindex">
+    {% endif %}
+    <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>{{ site.title | escape }}</span>
+      </a>
+      <span class="header-section">GitHub Pages</span>
+    </header>
+
+    {% if page.not_found %}
+    <main class="not-found" id="main-content">
+      <p class="error-code">404</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+      <a class="home-button" href="{{ '/' | relative_url }}">Go to the documentation home page</a>
+    </main>
+    {% else %}
+    <div class="page-layout">
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <div class="sidebar-heading">GitHub Pages</div>
+        <nav>
+          <a class="sidebar-link" href="#overview">Getting started</a>
+          <a class="sidebar-link" href="#create-the-page">Create a custom 404 page</a>
+          <a class="sidebar-link sidebar-link-nested" href="#write-the-page">Write the page</a>
+          <a class="sidebar-link sidebar-link-nested" href="#publish-and-test">Publish and test</a>
+          <a class="sidebar-link" href="#troubleshooting">Troubleshooting</a>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          Documentation
+        </div>
+      </aside>
+
+      <main class="article" id="main-content">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="{{ '/' | relative_url }}">GitHub Pages</a>
+          <span aria-hidden="true">/</span>
+          <span>Getting started</span>
+        </nav>
+
+        <article>
+          <h1>{{ page.title | escape }}</h1>
+          <p class="lead">{{ page.description | escape }}</p>
+          <div class="article-meta">
+            <span>GitHub Pages</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ page.reading_time | default: "4 min read" | escape }}</span>
+          </div>
+          {{ content }}
+          <hr>
+          <p class="feedback">Was this page helpful? <a href="mailto:hello@christergundersen.com?subject=Docs%20feedback">Send feedback</a></p>
+        </article>
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <nav>
+          <a href="#overview">Overview</a>
+          <a href="#create-the-page">Create the page</a>
+          <a href="#write-the-page">Write the page</a>
+          <a href="#publish-and-test">Publish and test</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+      </aside>
+    </div>
+    {% endif %}
+
+    <footer class="site-footer">
+      <span>© 2026 {{ site.title | escape }}</span>
+      <a href="https://github.com/christer-io/christer-io.github.io">View source on GitHub</a>
+    </footer>
+  </body>
+</html>
